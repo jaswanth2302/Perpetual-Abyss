@@ -1,4 +1,4 @@
-//go:build linux || darwin || freebsd
+
 
 package http
 
@@ -21,10 +21,9 @@ func listenOnUnixSocket(addr string, r *router.Router) error {
 	if err != nil {
 		return err
 	}
-	// Always unlink sockets before listening on them
+	
 	_ = syscall.Unlink(addr)
-	// Before we set socket permissions, we want to make sure only the user HellPot is running under
-	// has permission to the socket.
+	
 	oldmask := syscall.Umask(0o077)
 	unixListener, err = net.ListenUnix("unix", unixAddr)
 	syscall.Umask(oldmask)

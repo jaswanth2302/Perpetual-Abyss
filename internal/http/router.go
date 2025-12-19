@@ -85,31 +85,27 @@ func getSrv(r *router.Router) fasthttp.Server {
 	log = config.GetLogger()
 
 	return fasthttp.Server{
-		// User defined server name
-		// Likely not useful if behind a reverse proxy without additional configuration of the proxy server.
+		
 		Name: config.FakeServerName,
 
-		/*
-			from fasthttp docs: "By default request read timeout is unlimited."
-			My thinking here is avoiding some sort of weird oversized GET query just in case.
-		*/
+		
 		ReadTimeout:        5 * time.Second,
 		MaxRequestBodySize: 1 * 1024 * 1024,
 
-		// Help curb abuse of HellPot (we've always needed this badly)
+		
 		MaxConnsPerIP:      10,
 		MaxRequestsPerConn: 2,
 		Concurrency:        config.MaxWorkers,
 
-		// only accept GET requests
+		
 		GetOnly: true,
 
-		// we don't care if a request ends up being handled by a different handler (in fact it probably will)
+		
 		KeepHijackedConns: true,
 
 		CloseOnShutdown: true,
 
-		// No need to keepalive, our response is a sort of keep-alive ;)
+		
 		DisableKeepalive: true,
 
 		Handler: r.Handler,
@@ -117,7 +113,7 @@ func getSrv(r *router.Router) fasthttp.Server {
 	}
 }
 
-// Serve starts our HTTP server and request router
+
 func Serve() error {
 	log = config.GetLogger()
 	l := config.HTTPBind + ":" + config.HTTPPort
@@ -140,7 +136,7 @@ func Serve() error {
 
 	srv := getSrv(r)
 
-	//goland:noinspection GoBoolExpressions
+	
 	if !config.UseUnixSocket || runtime.GOOS == "windows" {
 		log.Info().Str("caller", l).Msg("Listening and serving HTTP...")
 		return srv.ListenAndServe(l)

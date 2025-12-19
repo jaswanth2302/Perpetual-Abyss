@@ -14,17 +14,17 @@ import (
 
 var log = config.GetLogger()
 
-// DefaultHeffalump represents a Heffalump type
+
 var DefaultHeffalump *Heffalump
 
-// Heffalump represents our buffer pool and markov map from Heffalump
+
 type Heffalump struct {
 	pool     *sync.Pool
 	buffsize int
 	mm       MarkovMap
 }
 
-// NewHeffalump instantiates a new Heffalump for markov generation and buffer/io operations
+
 func NewHeffalump(mm MarkovMap, buffsize int) *Heffalump {
 	return &Heffalump{
 		pool: &sync.Pool{New: func() interface{} {
@@ -36,7 +36,7 @@ func NewHeffalump(mm MarkovMap, buffsize int) *Heffalump {
 	}
 }
 
-// WriteHell writes markov chain heffalump hell to the provided io.Writer
+
 func (h *Heffalump) WriteHell(bw *bufio.Writer) (int64, error) {
 	var n int64
 	var err error

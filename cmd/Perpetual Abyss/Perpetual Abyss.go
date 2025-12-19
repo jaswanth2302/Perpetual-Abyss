@@ -14,7 +14,7 @@ import (
 
 var (
 	log     zerolog.Logger
-	version string // set by linker
+	version string 
 )
 
 func init() {
@@ -53,7 +53,7 @@ func main() {
 		log.Fatal().Err(http.Serve()).Msg("HTTP error")
 	}()
 
-	<-stopChan // wait for SIGINT
+	<-stopChan 
 	log.Warn().Msg("Shutting down server...")
 
 }

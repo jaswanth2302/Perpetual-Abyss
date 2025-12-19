@@ -12,7 +12,7 @@ import (
 )
 
 var (
-	// CurrentLogFile is used for accessing the location of the currently used log file across packages.
+	
 	CurrentLogFile string
 	logFile        io.Writer
 	logDir         string
@@ -27,8 +27,7 @@ func prepLogDir() {
 	_ = os.MkdirAll(logDir, 0750)
 }
 
-// StartLogger instantiates an instance of our zerolog loggger so we can hook it in our main package.
-// While this does return a logger, it should not be used for additional retrievals of the logger. Use GetLogger().
+
 func StartLogger(pretty bool, targets ...io.Writer) zerolog.Logger {
 	logFileName := "HellPot"
 
@@ -64,8 +63,8 @@ func StartLogger(pretty bool, targets ...io.Writer) zerolog.Logger {
 	return logger
 }
 
-// GetLogger retrieves our global logger object.
+
 func GetLogger() *zerolog.Logger {
-	// future logic here
+	
 	return &logger
 }

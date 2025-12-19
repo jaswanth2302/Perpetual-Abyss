@@ -14,7 +14,7 @@ var argBoolMap = map[string]*bool{
 	"--nocolor": &noColorForce, "--banner": &BannerOnly, "--genconfig": &GenConfig,
 }
 
-// TODO: should probably just make a proper CLI with flags or something
+
 func argParse() {
 	for i, arg := range os.Args {
 		if t, ok := argBoolMap[arg]; ok {

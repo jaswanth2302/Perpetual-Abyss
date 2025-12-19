@@ -72,7 +72,7 @@ func ru() int {
 	return int(binary.LittleEndian.Uint32(b))
 }
 
-// printBanner prints our entropic banner
+
 func printBanner() {
 	time.Sleep(5 * time.Millisecond)
 	println("\n" + process(hellpot) + "\n\n")
@@ -89,9 +89,9 @@ func bannerFail(errs ...error) {
 	os.Exit(1)
 }
 
-// Banner prints out our banner (using spooky magic)
+
 func Banner() {
-	//goland:noinspection GoBoolExpressions
+	
 	if runtime.GOOS == "windows" || config.NoColor {
 		_, _ = os.Stdout.Write([]byte(config.Title + " " + config.Version + "\n\n"))
 		return

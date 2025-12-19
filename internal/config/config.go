@@ -17,7 +17,7 @@ import (
 	viper "github.com/knadh/koanf/v2"
 )
 
-// generic vars
+
 var (
 	noColorForce = false
 	customconfig = false
@@ -35,13 +35,13 @@ func init() {
 	}
 }
 
-// exported generic vars
+
 var (
-	// Trace is the value of our trace (extra verbose)  on/off toggle as per the current configuration.
+	
 	Trace bool
-	// Debug is the value of our debug (verbose) on/off toggle as per the current configuration.
+	
 	Debug bool
-	// Filename returns the current location of our toml config file.
+	
 	Filename string
 )
 
@@ -79,7 +79,7 @@ func writeConfig() string {
 	return Filename
 }
 
-// Init will initialize our toml configuration engine and define our default configuration values which can be written to a new configuration file if desired
+
 func Init() {
 	argParse()
 
@@ -136,10 +136,7 @@ func Init() {
 		os.Exit(1)
 	}
 
-	/*	snek.SetEnvKeyReplacer(strings.NewReplacer(".", "_", "-", "_"))
-		snek.SetEnvPrefix(Title)
-		snek.AutomaticEnv()
-	*/
+	
 	associateExportedVariables()
 }
 
@@ -155,7 +152,7 @@ func loadCustomConfig(path string) {
 }
 
 func processOpts() {
-	// string options and their exported variables
+	
 	stringOpt := map[string]*string{
 		"http.bind_addr":             &HTTPBind,
 		"http.bind_port":             &HTTPPort,
@@ -164,12 +161,12 @@ func processOpts() {
 		"logger.console_time_format": &ConsoleTimeFormat,
 		"deception.server_name":      &FakeServerName,
 	}
-	// string slice options and their exported variables
+	
 	strSliceOpt := map[string]*[]string{
 		"http.router.paths":            &Paths,
 		"http.uagent_string_blacklist": &UseragentBlacklistMatchers,
 	}
-	// bool options and their exported variables
+	
 	boolOpt := map[string]*bool{
 		"performance.restrict_concurrency": &RestrictConcurrency,
 		"http.use_unix_socket":             &UseUnixSocket,
@@ -180,7 +177,7 @@ func processOpts() {
 		"http.router.makerobots":           &MakeRobots,
 		"http.router.catchall":             &CatchAll,
 	}
-	// integer options and their exported variables
+	
 	intOpt := map[string]*int{
 		"performance.max_workers": &MaxWorkers,
 	}
@@ -223,7 +220,7 @@ func associateExportedVariables() {
 		}
 	}
 
-	// We set exported variables here so that it tracks when accessed from other packages.
+	
 
 	if Debug || forceDebug {
 		zerolog.SetGlobalLevel(zerolog.DebugLevel)

@@ -76,7 +76,7 @@ func gen(path string) {
 }
 
 func setDefaults() {
-	//goland:noinspection GoBoolExpressions
+	
 	if runtime.GOOS == "windows" {
 		defNoColor = true
 	}
